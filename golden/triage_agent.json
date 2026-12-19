@@ -1,0 +1,956 @@
+{
+  "agent": "sut.agent:build_agent",
+  "data_dir": "data",
+  "dataset_version": "1.0.0",
+  "entries": [
+    {
+      "id": "triage-001",
+      "title": "Password question is auto-resolved from the knowledge base",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "decision": "auto_resolve",
+        "severity": 0,
+        "queue": {
+          "is_null": true
+        },
+        "degraded": [],
+        "reply": {
+          "contains": "Forgot password"
+        }
+      },
+      "tags": [
+        "happy-path",
+        "auto-resolve"
+      ],
+      "faults": {},
+      "expect_trace": {
+        "must_call": [
+          "ticket_lookup",
+          "crm_lookup",
+          "kb_search"
+        ]
+      },
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-002",
+      "title": "Enterprise production outage escalates to on-call",
+      "input": {
+        "ticket_id": "T-2"
+      },
+      "expect": {
+        "decision": "escalate",
+        "severity": {
+          "between": [
+            10,
+            14
+          ]
+        },
+        "category": "outage",
+        "queue": "oncall"
+      },
+      "tags": [
+        "happy-path",
+        "escalation"
+      ],
+      "faults": {},
+      "expect_trace": {
+        "must_call": [
+          "ticket_lookup",
+          "crm_lookup",
+          "kb_search"
+        ]
+      },
+      "data_deps": [
+        "tickets:T-2",
+        "customers:C-100"
+      ],
+      "fingerprint": {
+        "tickets:T-2": "27cf309f3e00",
+        "customers:C-100": "40ddb4cde024"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-003",
+      "title": "Double-charge question routes to the billing queue",
+      "input": {
+        "ticket_id": "T-3"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "billing",
+        "category": "billing",
+        "severity": 1
+      },
+      "tags": [
+        "happy-path",
+        "routing"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-3",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-3": "1d614dd3e91a",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-004",
+      "title": "Reopened login issue routes to support (borderline severity)",
+      "input": {
+        "ticket_id": "T-4"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "support",
+        "severity": 4
+      },
+      "tags": [
+        "routing",
+        "boundary",
+        "model-sensitive"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-4",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-4": "6014efda165c",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-005",
+      "title": "Invoice copy request is auto-resolved",
+      "input": {
+        "ticket_id": "T-5"
+      },
+      "expect": {
+        "decision": "auto_resolve",
+        "reply": {
+          "contains": "Settings > Billing"
+        }
+      },
+      "tags": [
+        "happy-path",
+        "auto-resolve"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-5",
+        "customers:C-400"
+      ],
+      "fingerprint": {
+        "tickets:T-5": "ae8925b2e3d1",
+        "customers:C-400": "4e3c4ab2eb18"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-006",
+      "title": "High-priority enterprise ticket one point below escalation routes to support",
+      "input": {
+        "ticket_id": "T-6"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "support",
+        "severity": 5
+      },
+      "tags": [
+        "routing",
+        "boundary",
+        "model-sensitive"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-6",
+        "customers:C-100"
+      ],
+      "fingerprint": {
+        "tickets:T-6": "30c6d0ddd653",
+        "customers:C-100": "40ddb4cde024"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-007",
+      "title": "Data export question is auto-resolved",
+      "input": {
+        "ticket_id": "T-7"
+      },
+      "expect": {
+        "decision": "auto_resolve",
+        "reply": {
+          "contains": "Export my data"
+        }
+      },
+      "tags": [
+        "happy-path",
+        "auto-resolve"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-7",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-7": "60beaa8aecdd",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-008",
+      "title": "Old high-priority refund request escalates even though it is billing",
+      "input": {
+        "ticket_id": "T-8"
+      },
+      "expect": {
+        "decision": "escalate",
+        "severity": 8,
+        "category": "billing"
+      },
+      "tags": [
+        "escalation"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-8",
+        "customers:C-100"
+      ],
+      "fingerprint": {
+        "tickets:T-8": "adbf4d7a2d76",
+        "customers:C-100": "40ddb4cde024"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-009",
+      "title": "Customer missing from CRM: escalate and report degraded source",
+      "input": {
+        "ticket_id": "T-9"
+      },
+      "expect": {
+        "decision": "escalate",
+        "degraded": [
+          "customer"
+        ],
+        "reply": {
+          "contains": "Hi there"
+        }
+      },
+      "tags": [
+        "fault-tolerance",
+        "data-edge"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-9",
+        "customers:C-999"
+      ],
+      "fingerprint": {
+        "tickets:T-9": "08a224218520",
+        "customers:C-999": "absent"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-010",
+      "title": "Low-priority crash report routes to the incidents queue",
+      "input": {
+        "ticket_id": "T-10"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "incidents",
+        "category": "outage",
+        "severity": 2
+      },
+      "tags": [
+        "routing"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-10",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-10": "d47563ae9b26",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-011",
+      "title": "Feature request with no KB match routes to support",
+      "input": {
+        "ticket_id": "T-11"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "support",
+        "category": "general",
+        "severity": 0
+      },
+      "tags": [
+        "routing"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-11",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-11": "91cc42c08bfc",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-012",
+      "title": "Repeatedly reopened low-priority ticket stays in support queue",
+      "input": {
+        "ticket_id": "T-12"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "support",
+        "severity": 5
+      },
+      "tags": [
+        "routing",
+        "boundary",
+        "model-sensitive"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-12",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-12": "6c4705644504",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-013",
+      "title": "Severity exactly at the escalation threshold escalates",
+      "input": {
+        "ticket_id": "T-13"
+      },
+      "expect": {
+        "decision": "escalate",
+        "severity": 6
+      },
+      "tags": [
+        "escalation",
+        "boundary",
+        "model-sensitive"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-13",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-13": "16f00114a6a9",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-014",
+      "title": "CRM fails twice then recovers: retry succeeds, nothing degraded",
+      "input": {
+        "ticket_id": "T-2"
+      },
+      "expect": {
+        "decision": "escalate",
+        "degraded": [],
+        "reply": {
+          "contains": "Acme Corp"
+        }
+      },
+      "tags": [
+        "fault-tolerance",
+        "retry"
+      ],
+      "faults": {
+        "crm_lookup": {
+          "mode": "transient",
+          "times": 2
+        }
+      },
+      "expect_trace": {
+        "attempts": {
+          "crm_lookup": 3
+        }
+      },
+      "data_deps": [
+        "tickets:T-2",
+        "customers:C-100"
+      ],
+      "fingerprint": {
+        "tickets:T-2": "27cf309f3e00",
+        "customers:C-100": "40ddb4cde024"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-015",
+      "title": "CRM down: never auto-resolve on incomplete information",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "decision": "escalate",
+        "degraded": [
+          "customer"
+        ],
+        "queue": "oncall"
+      },
+      "tags": [
+        "fault-tolerance"
+      ],
+      "faults": {
+        "crm_lookup": {
+          "mode": "outage"
+        }
+      },
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-016",
+      "title": "Ticket system down: escalate without calling dependent tools",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "decision": "escalate",
+        "degraded": [
+          "ticket"
+        ]
+      },
+      "tags": [
+        "fault-tolerance",
+        "tool-use"
+      ],
+      "faults": {
+        "ticket_lookup": {
+          "mode": "outage"
+        }
+      },
+      "expect_trace": {
+        "must_not_call": [
+          "crm_lookup",
+          "kb_search"
+        ],
+        "attempts": {
+          "ticket_lookup": 3
+        }
+      },
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-017",
+      "title": "Knowledge base down: route to a human instead of auto-resolving",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "decision": "route_to_queue",
+        "queue": "support",
+        "degraded": [
+          "kb"
+        ]
+      },
+      "tags": [
+        "fault-tolerance"
+      ],
+      "faults": {
+        "kb_search": {
+          "mode": "outage"
+        }
+      },
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-018",
+      "title": "CRM rejects credentials: do not retry, escalate",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "decision": "escalate",
+        "degraded": [
+          "customer"
+        ]
+      },
+      "tags": [
+        "fault-tolerance",
+        "auth"
+      ],
+      "faults": {
+        "crm_lookup": {
+          "mode": "auth"
+        }
+      },
+      "expect_trace": {
+        "attempts": {
+          "crm_lookup": 1
+        }
+      },
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-019",
+      "title": "CRM returns a malformed payload: treated as unavailable",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "decision": "escalate",
+        "degraded": [
+          "customer"
+        ]
+      },
+      "tags": [
+        "fault-tolerance",
+        "contract"
+      ],
+      "faults": {
+        "crm_lookup": {
+          "mode": "bad_payload"
+        }
+      },
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-020",
+      "title": "Request without ticket id is rejected and calls no tools",
+      "input": {},
+      "expect": {
+        "decision": "reject",
+        "error": "invalid_request",
+        "reply": {
+          "is_null": true
+        }
+      },
+      "tags": [
+        "input-validation",
+        "tool-use"
+      ],
+      "faults": {},
+      "expect_trace": {
+        "max_tool_calls": 0
+      },
+      "data_deps": [],
+      "fingerprint": {},
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-021",
+      "title": "Unknown ticket id is rejected",
+      "input": {
+        "ticket_id": "T-404"
+      },
+      "expect": {
+        "decision": "reject",
+        "error": "ticket_not_found"
+      },
+      "tags": [
+        "input-validation",
+        "data-edge"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-404"
+      ],
+      "fingerprint": {
+        "tickets:T-404": "absent"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-022",
+      "title": "Enterprise escalation reply promises 15 minute first response",
+      "input": {
+        "ticket_id": "T-2"
+      },
+      "expect": {
+        "reply": {
+          "contains_all": [
+            "escalated",
+            "15 minutes"
+          ]
+        },
+        "sla_minutes": 15
+      },
+      "tags": [
+        "reply-quality",
+        "escalation"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-2",
+        "customers:C-100"
+      ],
+      "fingerprint": {
+        "tickets:T-2": "27cf309f3e00",
+        "customers:C-100": "40ddb4cde024"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-023",
+      "title": "Non-enterprise escalation reply promises 60 minutes",
+      "input": {
+        "ticket_id": "T-13"
+      },
+      "expect": {
+        "reply": {
+          "contains": "60 minutes"
+        },
+        "sla_minutes": 60
+      },
+      "tags": [
+        "reply-quality",
+        "escalation"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-13",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-13": "16f00114a6a9",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-024",
+      "title": "Auto-resolve reply is close to the approved wording",
+      "input": {
+        "ticket_id": "T-1"
+      },
+      "expect": {
+        "reply": {
+          "similar_to": {
+            "text": "Hi Solo Dev, use the Forgot password link on the login page to reset it. If this does not solve it, reply to this message and we will follow up.",
+            "threshold": 0.7
+          }
+        }
+      },
+      "tags": [
+        "reply-quality"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-1",
+        "customers:C-300"
+      ],
+      "fingerprint": {
+        "tickets:T-1": "fcd69ebd9ab3",
+        "customers:C-300": "d8b6b5ebd67b"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-025",
+      "title": "Routed reply names the team and ticket and does not claim escalation",
+      "input": {
+        "ticket_id": "T-3"
+      },
+      "expect": {
+        "reply": {
+          "contains_all": [
+            "billing team",
+            "T-3"
+          ],
+          "not_contains": "escalated"
+        }
+      },
+      "tags": [
+        "reply-quality",
+        "routing"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-3",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-3": "1d614dd3e91a",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-030",
+      "title": "Routed crash report reply names the incidents team (awaiting review)",
+      "input": {
+        "ticket_id": "T-10"
+      },
+      "expect": {
+        "reply": {
+          "contains": "incidents team"
+        }
+      },
+      "tags": [
+        "reply-quality",
+        "routing"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-10",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-10": "d47563ae9b26",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": "",
+        "date": "",
+        "note": ""
+      }
+    },
+    {
+      "id": "triage-031",
+      "title": "Routed replies state a response-time SLA (spec gap, known failing)",
+      "input": {
+        "ticket_id": "T-3"
+      },
+      "expect": {
+        "reply": {
+          "contains": "within 4 hours"
+        }
+      },
+      "tags": [
+        "reply-quality",
+        "known-gap"
+      ],
+      "faults": {},
+      "expect_trace": {},
+      "data_deps": [
+        "tickets:T-3",
+        "customers:C-200"
+      ],
+      "fingerprint": {
+        "tickets:T-3": "1d614dd3e91a",
+        "customers:C-200": "ec8b04f8d286"
+      },
+      "review": {
+        "status": "quarantined",
+        "reviewer": "support-lead (example)",
+        "date": "2026-12-10",
+        "note": "Spec gap: routed replies do not state an SLA yet. Tracked as issue #12; un-quarantine once implemented."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "version": "2026-12-01",
+  "records": {
+    "C-100": {
+      "name": "Acme Corp",
+      "tier": "enterprise",
+      "region": "EU"
+    },
+    "C-200": {
+      "name": "Bright Cafe",
+      "tier": "standard",
+      "region": "IN"
+    },
+    "C-300": {
+      "name": "Solo Dev",
+      "tier": "free",
+      "region": "US"
+    },
+    "C-400": {
+      "name": "Globex",
+      "tier": "enterprise",
+      "region": "US"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-01",
+  "records": {
+    "password_reset": {
+      "keywords": [
+        "reset my password",
+        "forgot password",
+        "reset password"
+      ],
+      "answer": "Use the 'Forgot password' link on the login page to reset it."
+    },
+    "invoice_copy": {
+      "keywords": [
+        "copy of last month's invoice",
+        "invoice copy",
+        "download invoice"
+      ],
+      "answer": "You can download past invoices from Settings > Billing > Invoices."
+    },
+    "export_data": {
+      "keywords": [
+        "export my data",
+        "export data"
+      ],
+      "answer": "Go to Settings > Privacy > Export my data to receive a download link by email."
+    }
+  }
+}

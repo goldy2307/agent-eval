@@ -1,0 +1,79 @@
+name: eval
+
+# Runs on every pull request and push to main, so any code change AND any model-version change
+# (edit agent_config.json) is checked against the golden dataset before it can merge.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      model_version:
+        description: "Model version to evaluate in the 'current' job (blank = value in agent_config.json)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: unit tests and dataset validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validate golden dataset (schema, review state, fingerprints)
+        run: python -m evalkit validate --strict
+      - name: Unit tests
+        run: pytest tests/ -q
+
+  golden:
+    name: golden (${{ matrix.name }})
+    needs: unit
+    runs-on: ubuntu-latest
+    # The candidate model is informational: it reports regressions without blocking the PR.
+    continue-on-error: ${{ !matrix.blocking }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: current
+            model: ""
+            blocking: true
+          - name: candidate-v2
+            model: v2
+            blocking: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run golden suite
+        env:
+          MATRIX_MODEL: ${{ matrix.model }}
+          INPUT_MODEL: ${{ github.event.inputs.model_version }}
+        run: |
+          MODEL="${MATRIX_MODEL:-$INPUT_MODEL}"
+          ARGS=()
+          if [ -n "$MODEL" ]; then ARGS+=(--model-version "$MODEL"); fi
+          pytest tests/ --golden "${ARGS[@]}" --report-dir "reports/${{ matrix.name }}"
+      - name: Show regression report in the job summary
+        if: always()
+        run: cat "reports/${{ matrix.name }}/latest.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-report-${{ matrix.name }}
+          path: reports/${{ matrix.name }}/

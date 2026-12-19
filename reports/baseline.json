@@ -1,0 +1,33 @@
+{
+  "cases": {
+    "triage-001": "pass",
+    "triage-002": "pass",
+    "triage-003": "pass",
+    "triage-004": "pass",
+    "triage-005": "pass",
+    "triage-006": "pass",
+    "triage-007": "pass",
+    "triage-008": "pass",
+    "triage-009": "pass",
+    "triage-010": "pass",
+    "triage-011": "pass",
+    "triage-012": "pass",
+    "triage-013": "pass",
+    "triage-014": "pass",
+    "triage-015": "pass",
+    "triage-016": "pass",
+    "triage-017": "pass",
+    "triage-018": "pass",
+    "triage-019": "pass",
+    "triage-020": "pass",
+    "triage-021": "pass",
+    "triage-022": "pass",
+    "triage-023": "pass",
+    "triage-024": "pass",
+    "triage-025": "pass",
+    "triage-030": "pass",
+    "triage-031": "fail"
+  },
+  "dataset_version": "1.0.0",
+  "model_version": "v1"
+}

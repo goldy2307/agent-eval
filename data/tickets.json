@@ -1,0 +1,109 @@
+{
+  "version": "2026-12-01",
+  "records": {
+    "T-1": {
+      "customer_id": "C-300",
+      "subject": "How do I reset my password?",
+      "priority": "low",
+      "open_hours": 2,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-2": {
+      "customer_id": "C-100",
+      "subject": "Production outage: API returns error 500",
+      "priority": "high",
+      "open_hours": 30,
+      "reopen_count": 2,
+      "body": ""
+    },
+    "T-3": {
+      "customer_id": "C-200",
+      "subject": "Why was I charged twice?",
+      "priority": "medium",
+      "open_hours": 5,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-4": {
+      "customer_id": "C-200",
+      "subject": "Cannot login after update",
+      "priority": "medium",
+      "open_hours": 26,
+      "reopen_count": 1,
+      "body": ""
+    },
+    "T-5": {
+      "customer_id": "C-400",
+      "subject": "Need a copy of last month's invoice",
+      "priority": "low",
+      "open_hours": 1,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-6": {
+      "customer_id": "C-100",
+      "subject": "Dashboard is slow",
+      "priority": "high",
+      "open_hours": 3,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-7": {
+      "customer_id": "C-300",
+      "subject": "Export my data",
+      "priority": "low",
+      "open_hours": 10,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-8": {
+      "customer_id": "C-100",
+      "subject": "Refund request for annual plan",
+      "priority": "high",
+      "open_hours": 50,
+      "reopen_count": 1,
+      "body": ""
+    },
+    "T-9": {
+      "customer_id": "C-999",
+      "subject": "Cannot access my workspace",
+      "priority": "low",
+      "open_hours": 1,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-10": {
+      "customer_id": "C-200",
+      "subject": "App crashes on startup",
+      "priority": "low",
+      "open_hours": 1,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-11": {
+      "customer_id": "C-300",
+      "subject": "Feature request: dark mode",
+      "priority": "low",
+      "open_hours": 0,
+      "reopen_count": 0,
+      "body": ""
+    },
+    "T-12": {
+      "customer_id": "C-300",
+      "subject": "Still cannot reset password",
+      "priority": "low",
+      "open_hours": 72,
+      "reopen_count": 3,
+      "body": ""
+    },
+    "T-13": {
+      "customer_id": "C-200",
+      "subject": "Charged but order not delivered",
+      "priority": "high",
+      "open_hours": 26,
+      "reopen_count": 1,
+      "body": ""
+    }
+  }
+}
