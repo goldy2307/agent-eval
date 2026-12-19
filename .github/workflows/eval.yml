@@ -40,8 +40,6 @@ jobs:
     name: golden (${{ matrix.name }})
     needs: unit
     runs-on: ubuntu-latest
-    # The candidate model is informational: it reports regressions without blocking the PR.
-    continue-on-error: ${{ !matrix.blocking }}
     strategy:
       fail-fast: false
       matrix:
@@ -60,6 +58,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Run golden suite
+        id: golden
+        # The candidate model is informational: its regressions are reported as a warning and in the
+        # job summary, but the job stays green so the commit does not show a red X.
+        # (A job-level continue-on-error would still draw a failed check on the commit.)
+        continue-on-error: ${{ !matrix.blocking }}
         env:
           MATRIX_MODEL: ${{ matrix.model }}
           INPUT_MODEL: ${{ github.event.inputs.model_version }}
@@ -68,6 +71,9 @@ jobs:
           ARGS=()
           if [ -n "$MODEL" ]; then ARGS+=(--model-version "$MODEL"); fi
           pytest tests/ --golden "${ARGS[@]}" --report-dir "reports/${{ matrix.name }}"
+      - name: Flag candidate-model regressions as a warning
+        if: steps.golden.outcome == 'failure' && !matrix.blocking
+        run: echo "::warning title=Candidate model regressions::The candidate model fails golden cases that the current model passes. This job is informational and does not block merging. See the job summary for the report."
       - name: Show regression report in the job summary
         if: always()
         run: cat "reports/${{ matrix.name }}/latest.md" >> "$GITHUB_STEP_SUMMARY"
